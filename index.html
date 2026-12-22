@@ -54,9 +54,235 @@ html{min-height:100%}body{min-height:100vh;min-height:100dvh;display:flex;flex-d
 .tw{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl th{text-align:left;font:800 11px Manrope;color:var(--m);text-transform:uppercase;letter-spacing:.06em;padding:8px 10px;border-bottom:1px solid var(--l);white-space:nowrap}.tbl td{padding:10px;border-bottom:1px solid var(--l);vertical-align:middle}.ta{text-align:right;white-space:nowrap}.pic.th{width:46px;height:46px;border-radius:8px;cursor:default}.pic.th2{width:110px;height:84px;border-radius:12px;cursor:default;flex:none}.pi{width:100px;padding:8px 10px}.sel{padding:8px 10px;min-width:170px;width:auto}
 .sw{width:42px;height:24px;border-radius:99px;border:0;background:#cfd2c6;position:relative;padding:0}.sw i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.sw.on{background:var(--g)}.sw.on i{left:21px}.btn.dng{background:var(--r);border-color:var(--r)}.acc>div{min-width:0}
 @media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}}
-</style></head><body><div id="app"></div><div id="toast"></div>
+
+/* ===== Навигация, прокрутка и адаптивная версия ===== */
+html{scroll-padding-top:96px}
+header .w{min-width:0}
+.mobile-menu-btn{display:none}
+.mobile-nav{display:none}
+#toTop{position:fixed;right:24px;bottom:24px;z-index:45;width:50px;height:50px;border:1px solid #ffffff70;border-radius:50%;background:var(--g);color:#fff;box-shadow:0 8px 24px #263b2b35;display:grid;place-items:center;opacity:0;visibility:hidden;transform:none;transition:none;padding:0}
+#toTop.show{opacity:1;visibility:visible}
+#toTop:hover{background:var(--gh)}
+.cat{align-items:start}
+.cat>.fl{
+  position:sticky;
+  top:95px;
+  transform:none;
+  align-self:start;
+  margin-top:0;
+  height:min(680px,calc(100dvh - 111px));
+  max-height:calc(100dvh - 111px);
+  min-height:180px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden
+}
+.fl>h4:first-child{flex:none;margin:0 0 10px}
+.flbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:5px;scrollbar-width:thin;scrollbar-color:#b9c3b0 transparent}
+.flbody::-webkit-scrollbar{width:5px}.flbody::-webkit-scrollbar-thumb{background:#b9c3b0;border-radius:8px}
+.fl-toggle{display:block;border:0;background:transparent;color:var(--g);font:800 14px Manrope;padding:0;text-align:left;cursor:default}
+section[id]{scroll-margin-top:90px}
+@media(max-width:900px){
+  .cat>.fl{position:static;top:auto;transform:none;margin-top:0;max-height:none}
+
+  header .w{height:72px;gap:10px}
+  header .logo{min-width:0;flex:1}.logo b{font-size:14px}.logo small{font-size:9px}
+  .mobile-menu-btn{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--l);border-radius:50%;background:var(--p);color:var(--g);padding:0;flex:none}
+  header{position:sticky;top:0}
+  .mobile-nav{position:absolute;top:100%;left:0;right:0;z-index:30;background:var(--p);border-top:1px solid var(--l);border-bottom:1px solid var(--l);box-shadow:0 12px 24px #24362818;padding:10px 20px 16px;display:none}
+  .mobile-nav.open{display:grid;gap:4px}
+  .mobile-nav a{display:block;padding:13px 10px;border-radius:10px;color:var(--g);font-weight:700}
+  .mobile-nav a:active,.mobile-nav a:hover{background:#eef0e8}
+  .mobile-nav .on{background:#eef0e8}
+  .cat{grid-template-columns:1fr;gap:14px}
+  .cat>.fl{position:relative;top:auto;transform:none;max-height:none;display:block;align-self:stretch}
+  .fl-toggle{display:flex;width:100%;justify-content:space-between;align-items:center;border:0;background:transparent;color:var(--g);font-weight:800;padding:0;text-align:left}
+  .fl-toggle:after{content:'＋';font-size:20px}
+  .fl.open .fl-toggle:after{content:'−'}
+  .flbody{display:none;max-height:55vh;overflow:auto;margin-top:12px;padding-right:4px}
+  .fl.open .flbody{display:block}
+  .flbody .sc{max-height:190px}
+  .hero{padding:38px 0 44px;gap:24px}
+  .hero .pic{height:clamp(240px,48vw,360px)}
+  .ban>div:first-child{padding:32px}
+  .sec{padding:58px 0}
+  .pd .pic{height:360px}
+  .pg{padding-top:48px}
+  .ph{margin-bottom:28px}
+  .top .w{padding-top:8px;padding-bottom:8px}
+  .adm{flex-wrap:wrap}
+}
+@media(max-width:560px){
+  body{font-size:14px}
+  .w{padding-left:16px;padding-right:16px}
+  .top{font-size:10px}.top .w{padding-left:16px;padding-right:16px}
+  header .w{height:66px;padding-left:14px;padding-right:14px;gap:8px}
+  .logo{gap:7px}.logo i{width:36px;height:36px;font-size:17px}.logo b{font-size:12px;white-space:nowrap}.logo small{font-size:8px;letter-spacing:.11em}
+  .ic{gap:6px}.rb{width:38px;height:38px}
+  .mobile-menu-btn{width:38px;height:38px}
+  .mobile-nav{padding-left:14px;padding-right:14px}
+  h1{font-size:clamp(30px,9vw,42px);line-height:1.08}
+  h2{font-size:clamp(25px,7vw,32px)}
+  .pg{padding:34px 0 48px}
+  .ph{gap:14px;margin-bottom:22px;align-items:flex-start}
+  .ph p{font-size:14px}
+  .hero{padding:30px 0 36px;gap:20px}
+  .hero h1{margin:14px 0!important}
+  .hero>div:first-child>p{font-size:15px!important}
+  .hero .pic{height:250px;border-radius:16px}
+  .hero .cap{left:10px;right:10px;bottom:10px;max-width:none;padding:12px 14px}
+  .hero .cap b{font-size:15px}
+  .hero .flex{gap:9px!important}
+  .hero .flex .btn{flex:1;justify-content:center;padding:12px 14px;font-size:12px}
+  .feat .w{grid-template-columns:1fr 1fr;gap:14px;padding:18px 16px;font-size:10px}
+  .feat .fi{gap:8px}.feat .fi svg{width:22px;height:22px}.feat b{font-size:11px}
+  .sec{padding:46px 0}
+  .ph .btn{white-space:normal}
+  .grid,.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card{border-radius:13px}
+  .pic{height:clamp(130px,38vw,180px)}
+  .cb{padding:10px;gap:4px}.cb h3{font-size:15px;line-height:1.25}.cb p{font-size:11px;min-height:0;line-height:1.4}
+  .cb small{font-size:10px}.pr{gap:6px;align-items:flex-end}.pr b{font-size:13px}.pr small{font-size:9px}.add{width:36px;height:36px;flex:none}
+  .hb{right:7px;top:7px;width:30px;height:30px}
+  .cat{gap:12px}.fl{padding:14px}.bar{gap:9px;margin-bottom:12px}.bar .sb{max-width:none;flex-basis:100%}.bar select{width:100%;max-width:none}
+  .flbody .two{grid-template-columns:1fr 1fr}
+  .btn{padding:12px 17px;font-size:13px}.btn.s{padding:9px 13px}
+  .chip{padding:9px 12px;font-size:12px}
+  .box{padding:17px;border-radius:15px}
+  .ban{border-radius:16px;grid-template-columns:1fr}.ban>div:first-child{padding:24px 20px}.ban .pic{min-height:190px;height:190px}
+  .info{grid-template-columns:1fr 1fr;gap:9px}.info .box{padding:14px;font-size:11px}.info b{font-size:12px}
+  .cta{padding:24px 18px;border-radius:16px}
+  .map{min-height:250px;border-radius:16px}
+  .pd{gap:20px}.pd .pic{height:280px}.pd .big{font-size:29px}
+  .sum{gap:14px}.sum>.box{min-width:0}
+  .two{grid-template-columns:1fr;gap:8px}
+  .in{padding:12px 13px;min-height:44px}
+  textarea.in{min-height:90px}
+  .opt{min-width:0;flex:1;padding:11px 12px}
+  .pay{flex:1;min-width:0;height:48px;font-size:14px}
+  .ci{gap:10px}.ci .pic{width:76px;height:76px}.ci .pp{font-size:21px}
+  .ord{align-items:flex-start;flex-direction:column;gap:8px}.ord .pp{font-size:22px}
+  .acc{grid-template-columns:1fr;gap:12px}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:8px}.side a{padding:10px;font-size:12px}
+  .tbl{font-size:11px}.tbl th,.tbl td{padding:8px 7px}
+  footer{padding:32px 0 20px}footer .w>div:first-child{gap:24px;padding-bottom:24px}footer .flex{gap:24px!important}footer .fb{font-size:10px;flex-direction:column;gap:8px}
+  #toTop{width:44px;height:44px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+  .tc{padding:24px 16px}
+}
+@media(max-width:360px){
+  .logo b{font-size:11px}.logo i{width:32px;height:32px}
+  .ic{gap:4px}.rb,.mobile-menu-btn{width:34px;height:34px}
+  .grid,.g4{grid-template-columns:1fr}
+  .feat .w{grid-template-columns:1fr}
+  .info{grid-template-columns:1fr}
+  .hero .flex{flex-direction:column;align-items:stretch}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+
+
+/* Ненавязчивые микроанимации интерфейса — без анимации прокрутки и появления каталога */
+.card{transition:box-shadow .2s ease,border-color .2s ease}
+.card:hover{box-shadow:0 8px 24px #263b2b12;border-color:#d6d4c9}
+.pic{transition:filter .2s ease}
+.card:hover .pic{filter:saturate(1.035)}
+.btn,.add,.rb,.hb,.chip,.opt{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease,transform .16s ease}
+.btn:active,.add:active,.rb:active,.hb:active,.chip:active,.opt:active{transform:scale(.97)}
+.btn:hover,.add:hover,.rb:hover,.hb:hover{box-shadow:0 4px 12px #263b2b16}
+details summary:after{transition:transform .2s ease}
+details[open] summary:after{transform:rotate(45deg)}
+#toast{transition:opacity .22s ease}
+@media(hover:none){
+  .card:hover{box-shadow:none;border-color:var(--l)}
+  .card:hover .pic{filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+/* ===== Исправления: постоянная кнопка, анимация избранного и прокрутка фильтров ===== */
+#toTop{will-change:auto}
+.hb svg,.rb svg{transform-origin:50% 55%;transition:fill .2s ease,stroke .2s ease}
+.hb.on svg,.rb.on svg{fill:var(--r);stroke:var(--r)}
+.hb.heart-pop svg,.rb.heart-pop svg{animation:heart-pop .42s cubic-bezier(.2,.8,.25,1)}
+.hb.heart-remove svg,.rb.heart-remove svg{animation:heart-remove .2s ease-in forwards}
+@keyframes heart-pop{0%{transform:scale(1)}32%{transform:scale(1.42) rotate(-8deg)}58%{transform:scale(.88) rotate(5deg)}78%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes heart-remove{0%{transform:scale(1);opacity:1}55%{transform:scale(.72) rotate(-12deg);opacity:.55}100%{transform:scale(.35);opacity:0}}
+.cat>.fl{position:sticky;top:95px;transform:none;align-self:start;margin-top:0;height:min(680px,calc(100dvh - 111px));max-height:calc(100dvh - 111px);min-height:180px;display:flex;flex-direction:column;overflow:hidden}
+.cat>.fl>.fl-toggle{flex:0 0 auto}
+.cat>.fl>.flbody{display:block;flex:1 1 0;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:900px){
+  .cat>.fl{position:relative;top:auto;transform:none;height:auto;max-height:none;min-height:0;display:block;overflow:visible}
+  .cat>.fl>.flbody{display:none;max-height:55vh;overflow-y:auto;min-height:0;margin-top:12px}
+  .cat>.fl.open>.flbody{display:block}
+}
+@media(prefers-reduced-motion:reduce){.hb.heart-pop svg,.hb.heart-remove svg,.rb.heart-pop svg,.rb.heart-remove svg{animation:none!important}}
+
+/* Мобильная версия: единые боковые поля и аккуратные изображения */
+@media(max-width:900px){
+  main>.w, footer>.w{padding-left:20px;padding-right:20px}
+  .sec>.w{padding-left:20px;padding-right:20px}
+  .hero .pic,.pd>.pic{border-radius:16px;overflow:hidden}
+  .ban{margin-left:2px;margin-right:2px}
+}
+@media(max-width:560px){
+  main>.w, footer>.w{padding-left:16px;padding-right:16px}
+  .sec>.w{padding-left:16px;padding-right:16px}
+  .card .pic{border-radius:12px 12px 0 0}
+  .pd{min-width:0}
+  .pd>.pic{height:250px;border-radius:16px}
+  .pd .pd-buyline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+  .pd .pd-price{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:12px 0 8px}
+  .pd .pd-price .big{font-size:clamp(25px,7vw,32px);line-height:1.15;white-space:nowrap}
+  .pd .pd-price small{font-size:13px;color:var(--m)}
+  .pd .pd-weight-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0 16px}
+  .pd .pd-weight-row .st{flex:none}
+  .pd .pd-weight-row .btn{flex:1;min-width:150px;justify-content:center;white-space:normal;padding:11px 12px}
+  .pd .pd-weight-row .rb{flex:none}
+}
+@media(max-width:380px){
+  .pd .pd-weight-row{display:grid;grid-template-columns:auto 1fr;}
+  .pd .pd-weight-row .btn{grid-column:1/-1;width:100%}
+}
+/* Активный раздел верхней навигации */
+nav a.on,
+.mobile-nav a.on {
+    border-bottom: none;
+    color: var(--g);
+}
+
+/* Mobile product cards: clear price and weight layout */
+@media(max-width:560px){
+  .card .cb{padding:12px 13px 14px;gap:7px}
+  .card .cb h3{font-size:17px;line-height:1.25}
+  .card .cb p{min-height:0;line-height:1.4}
+  .card .pr{display:flex;flex-direction:column;align-items:stretch;gap:9px;padding-top:8px}
+  .card .pr>div:first-child{min-width:0}
+  .card .pr b{display:block;font-size:17px;line-height:1.3;white-space:nowrap}
+  .card .pr small{display:block;margin-top:3px;font-size:10px;line-height:1.35;white-space:normal}
+  .card .pr .st{width:100%;min-height:40px;display:flex;justify-content:space-between}
+  .card .pr .st span{flex:1;text-align:center;white-space:nowrap}
+}
+/* FAQ open/close animation */
+#faq details{overflow:hidden}
+#faq .faq-answer{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .32s ease,opacity .25s ease}
+#faq details[open] .faq-answer{grid-template-rows:1fr;opacity:1}
+#faq .faq-answer>div{overflow:hidden}
+#faq .faq-answer p{margin:0;padding:0 36px 2px 0;font-weight:500;color:var(--m);font-size:13px;line-height:1.65;transition:padding .32s ease}
+#faq details[open] .faq-answer p{padding-top:12px}
+#faq summary:after {
+    transition: transform 0.3s ease;
+    transform: rotate(0deg);
+}
+
+#faq details[open] summary:after {
+    transform: rotate(90deg);
+}
+@media(max-width:560px){#faq .faq-answer p{padding-right:8px;font-size:12px}}
+
+</style></head><body><div id="app"></div><button id="toTop" type="button" data-a="top" aria-label="Наверх" title="Наверх"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><div id="toast"></div>
 <script>
 const $=s=>document.querySelector(s),ic={u:'<path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/>',b:'<path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/>',h:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/>',p:'<path d="M12 5v14M5 12h14"/>',m:'<path d="M5 12h14"/>',t:'<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>',a:'<path d="M5 12h14M13 6l6 6-6 6"/>',s:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',o:'<path d="M8 4h8M6 6h12v15H6zM9 11h6M9 15h6"/>',x:'<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',pin:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',tr:'<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',w:'<path d="M12 21V9M12 9c-3 0-4-2.5-4-5 3 0 4 2 4 5zM12 9c3 0 4-2.5 4-5-3 0-4 2-4 5zM12 15c-3 0-4-2.5-4-5 3 0 4 2 4 5zM12 15c3 0 4-2.5 4-5-3 0-4 2-4 5z"/>',hm:'<path d="M4 11l8-6 8 6v9H4zM10 20v-6h4v6"/>',ch:'<path d="M3 17l9-11 9 5v6H3zM3 17h18M9 13.5h.01M14.5 15h.01"/>',ph:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',ck:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',st:'<path d="M4 9l1.5-5h13L20 9a3 3 0 01-6 0 3 3 0 01-4 0 3 3 0 01-6 0zM5.5 12v8h13v-8M10 20v-4h4v4"/>',bx:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>',cl:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>'};
+ic.mnu='<path d="M4 7h16M4 12h16M4 17h16"/>';
 const I=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic[n]}</svg>`;
 /* Яндекс.Метрика: впишите номер счётчика в YM и вставьте код счётчика в <head> — цели order, begin_checkout, add_to_cart уже отправляются */
 const YM=0,goal=n=>{try{YM&&window.ym&&ym(YM,'reachGoal',n)}catch(e){}};
@@ -87,24 +313,24 @@ const cnt=()=>Object.keys(S.cart).length,isFav=id=>S.fav.includes(id);
 const ph=(e,t,s,x='')=>`<div class="ph"><div><div class="eb">${e}</div><h1>${t}</h1><p>${s}</p></div>${x}</div>`;
 const step=id=>S.cart[id]?`<div class="st"><button data-a="dec" data-v="${id}" aria-label="Меньше">${I('m',20)}</button><span>${wl(S.cart[id])}</span><button data-a="inc" data-v="${id}" aria-label="Больше">${I('p',20)}</button></div>`:`<button class="add" data-a="add" data-v="${id}" aria-label="В корзину">${I('p')}</button>`;
 const favb=id=>`<button class="hb ${isFav(id)?'on':''}" data-a="fav" data-v="${id}" aria-label="Избранное">${I('h',20)}</button>`;
-const card=p=>`<article class="card"><div class="pic" style="${pst(p)}" data-a="go" data-v="product-${p.id}"><span class="tag">${p.ok?'В наличии':'Под заказ'}</span>${favb(p.id)}</div><div class="cb"><small>${tl(p.type)}</small><h3 data-a="go" data-v="product-${p.id}">${p.name}</h3><p>${p.desc}</p><div class="pr"><div><b>от ${pr(p,200)} ₽</b><small>за 200 г · демо-цена${O()?' · опт':''}</small></div>${step(p.id)}</div></div></article>`;
+const card=p=>`<article class="card"><div class="pic" style="${pst(p)}" data-a="go" data-v="product-${p.id}"><span class="tag">${p.ok?'В наличии':'Под заказ'}</span>${favb(p.id)}</div><div class="cb"><small>${tl(p.type)}</small><h3 data-a="go" data-v="product-${p.id}">${p.name}</h3><p>${p.desc}</p><div class="pr"><div><b>от ${pr(p,200)} ₽</b><small>за 200 г${O()?' · опт':''}</small></div>${step(p.id)}</div></div></article>`;
 const nav=(r,k,t)=>`<a class="${r==k?'on':''}" data-a="go" data-v="${k}">${t}</a>`;
-function head(r){return (S.adm?admbar():'')+`<div class="top"><div class="w"><div class="ti">${I('pin',15)} Кострома и Костромская область</div><div class="ti">${I('tr',15)} Бесплатная доставка по Костроме при заказе от ${rub(CFG.free)}</div></div></div><header><div class="w"><div class="logo" data-a="go" data-v="home"><i>${I('w',22)}</i><span><b>Костромской сыровар</b><small>СЫРНАЯ ЛАВКА</small></span></div><nav>${nav(r,'home','О сыроварне')}${nav(r,'catalog','Каталог')}<a data-a="sc" data-v="opt">Оптовым покупателям</a><a data-a="sc" data-v="dlv">Доставка</a><a data-a="sc" data-v="faq">Вопросы</a></nav><div class="ic"><button class="rb" data-a="go" data-v="${S.user?'profile':'login'}" aria-label="Профиль">${I('u')}</button><button class="rb" data-a="go" data-v="cart" aria-label="Корзина">${I('b')}${cnt()?`<em>${cnt()}</em>`:''}</button></div></div></header>`}
-const foot=()=>`<footer><div class="w"><div><div><div class="logo"><i>${I('w',22)}</i><span><b>Костромской сыровар</b><small>СЫРНАЯ ЛАВКА</small></span></div><p style="max-width:330px">Интернет-витрина продукции сыроварни «Костромской сыровар». Кострома и Костромская область.</p></div><div class="flex" style="gap:60px"><div><h5>Покупателям</h5><a data-a="go" data-v="catalog">Каталог</a><a data-a="sc" data-v="dlv">Доставка и получение</a><a data-a="sc" data-v="faq">Частые вопросы</a></div><div><h5>Информация</h5><a data-a="go" data-v="home">О сыроварне</a><a data-a="go" data-v="offer">Условия заказа и оферта</a><a data-a="go" data-v="privacy">Политика конфиденциальности</a></div></div></div><div class="fb"><span>© 2026 Костромской сыровар</span><span>Учебный проект · Контактные данные и оплата — демо-заглушки · <a data-a="go" data-v="admin" style="display:inline;margin:0">Администратор</a></span></div></div></footer>`;
-function home(){const a=VP().filter(p=>L=='Все'||p.type==L).slice(0,4);return `<div class="w hero"><div><div class="eb">Сырная лавка из Костромы</div><h1 style="margin:18px 0"><span>Хороший сыр</span> — к хорошему столу.</h1><p style="color:var(--m);font-size:17px;max-width:460px">Выбирайте любимые сыры и молочные продукты «Костромского сыровара». Соберём заказ и доставим по Костроме или подготовим к самовывозу.</p><div class="flex" style="margin:26px 0"><a class="btn" data-a="go" data-v="catalog">Перейти в каталог ${I('a',18)}</a><a class="btn o" data-a="sc" data-v="dlv" style="background:#fff">Условия доставки</a></div><div class="flex" style="font-size:12px;color:var(--m);border-top:1px solid var(--l);padding-top:18px;gap:30px"><span class="ti">${I('hm',18)} Местный производитель</span><span class="ti">${I('ch',18)} Нарезка от 200 грамм</span><span class="ti">${I('ph',18)} Заказ онлайн без звонка</span></div></div><div class="pic" style="--h:40"><div class="cap"><b>Соберите свою сырную тарелку</b><small>Выберите сорта, вес и удобный способ получения</small></div></div></div>
+function head(r){return (S.adm?admbar():'')+`<div class="top"><div class="w"><div class="ti">${I('pin',15)} Кострома и Костромская область</div><div class="ti">${I('tr',15)} Бесплатная доставка по Костроме при заказе от ${rub(CFG.free)}</div></div></div><header><div class="w"><div class="logo" data-a="go" data-v="home"><i>${I('w',22)}</i><span><b>Костромской сыровар</b><small>СЫРНАЯ ЛАВКА</small></span></div><nav>${nav(r,'home','О сыроварне')}${nav(r,'catalog','Каталог')}<a data-a="sc" data-v="opt" data-section="opt">Оптовым покупателям</a><a data-a="sc" data-v="dlv" data-section="dlv">Доставка</a><a data-a="sc" data-v="faq" data-section="faq">Вопросы</a></nav><button class="mobile-menu-btn" data-a="menu" aria-label="Открыть меню" aria-expanded="false">${I('mnu',20)}</button><div class="ic"><button class="rb" data-a="go" data-v="${S.user?'profile':'login'}" aria-label="Профиль">${I('u')}</button><button class="rb" data-a="go" data-v="cart" aria-label="Корзина">${I('b')}${cnt()?`<em>${cnt()}</em>`:''}</button></div></div><div class="mobile-nav" id="mobileNav">${nav(r,'home','О сыроварне')}${nav(r,'catalog','Каталог')}<a data-a="sc" data-v="opt" data-section="opt">Оптовым покупателям</a><a data-a="sc" data-v="dlv" data-section="dlv">Доставка</a><a data-a="sc" data-v="faq" data-section="faq">Вопросы</a></div></header>`}
+const foot=()=>`<footer><div class="w"><div><div><div class="logo"><i>${I('w',22)}</i><span><b>Костромской сыровар</b><small>СЫРНАЯ ЛАВКА</small></span></div><p style="max-width:330px">Интернет-витрина продукции сыроварни «Костромской сыровар». Кострома и Костромская область.</p></div><div class="flex" style="gap:60px"><div><h5>Покупателям</h5><a data-a="go" data-v="catalog">Каталог</a><a data-a="sc" data-v="dlv">Доставка и получение</a><a data-a="sc" data-v="faq">Частые вопросы</a></div><div><h5>Информация</h5><a data-a="go" data-v="home">О сыроварне</a><a data-a="go" data-v="offer">Условия заказа и оферта</a><a data-a="go" data-v="privacy">Политика конфиденциальности</a></div></div></div><div class="fb"><span>© 2026 Костромской сыровар</span><span><a data-a="go" data-v="admin" style="display:inline;margin:0">Администратор</a></span></div></div></footer>`;
+function home(){const a=VP().filter(p=>L=='Все'||p.type==L).slice(0,4);return `<div class="w hero"><div><div class="eb">Сырная лавка из Костромы</div><h1 style="margin:18px 0"><span>Хороший сыр</span> — к хорошему столу.</h1><p style="color:var(--m);font-size:17px;max-width:460px">Выбирайте любимые сыры и молочные продукты «Костромского сыровара». Соберём заказ и доставим по Костроме или подготовим к самовывозу.</p><div class="flex" style="margin:26px 0"><a class="btn" data-a="go" data-v="catalog">Перейти в каталог ${I('a',18)}</a><a class="btn o" data-a="sc" data-v="dlv" style="background:#fff">Условия доставки</a></div><div class="flex" style="font-size:12px;color:var(--m);border-top:1px solid var(--l);padding-top:18px;gap:30px"><span class="ti">${I('hm',18)} Местный производитель</span><span class="ti">${I('ch',18)} Нарезка от 200 грамм</span><span class="ti">${I('ph',18)} Заказ онлайн без звонка</span></div></div><div class="pic" style="background-image:url('images/banners/hero.jpg');background-size:cover;background-position:center;background-repeat:no-repeat"><div class="cap"><b>Соберите свою сырную тарелку</b><small>Выберите сорта, вес и удобный способ получения</small></div></div></div>
 <div class="feat"><div class="w"><span class="fi">${I('st',28)}<span><b>Сыроварня в Костроме</b>Локальный производитель</span></span><span class="fi">${I('tr',28)}<span><b>Доставка по городу</b>От ${rub(CFG.free)} — бесплатно</span></span><span class="fi">${I('bx',28)}<span><b>Самовывоз и ТК</b>Для заказов за город</span></span><span class="fi">${I('b',28)}<span><b>Заказ в пару шагов</b>Без регистрации, как гость</span></span></div></div>
-<section class="sec"><div class="w"><div class="ph"><div><div class="eb">Выберите по вкусу</div><h2>Сырная витрина</h2><p style="color:var(--m)">Знакомьтесь с ассортиментом и добавляйте в корзину.</p></div><a class="btn o s" data-a="go" data-v="catalog">Весь ассортимент ${I('a',16)}</a></div><div class="flex" style="margin-bottom:20px">${[['Все','Все продукты'],['Полутвёрдый','Полутвёрдые'],['Мягкий','Мягкие'],['Набор','Наборы']].filter(x=>x[0]=='Все'||TY.includes(x[0])).map(([t,n])=>`<button class="chip ${L==t?'on':''}" data-a="tab" data-v="${t}">${n}</button>`).join('')}</div><div class="grid g4">${a.map(card).join('')}</div><p style="font-size:12px;color:var(--m)">*В каталоге ${VP().length} позиций. Цены демонстрационные.</p></div></section>
-<section class="sec" id="opt" style="padding-top:0"><div class="w"><div class="ban"><div><div class="eb">Для большого стола и бизнеса</div><h2>Планируете закупку от 100 кг?</h2><p style="color:#dfe8da">Скидки за объём заказа: ${tt()}. Оптовым покупателям — цены −${CFG.wh}%: отметьте «оптовый покупатель» при регистрации, введите промокод или скачайте прайс-лист. Для заказов свыше 500 кг цена согласуется индивидуально.</p><div class="flex"><a class="btn w2" href="mailto:${CFG.email}">Свяжитесь с нами ${I('a',16)}</a><a class="btn w2" href="tel:${CFG.phone.replace(/[^\d+]/g,'')}">${CFG.phone}</a><button class="btn w2" data-a="dlp">Прайс-лист ${I('dl',16)}</button></div></div><div class="pic" style="--h:52"></div></div></div></section>
+<section class="sec"><div class="w"><div class="ph"><div><div class="eb">Выберите по вкусу</div><h2>Сырная витрина</h2><p style="color:var(--m)">Знакомьтесь с ассортиментом и добавляйте в корзину.</p></div><a class="btn o s" data-a="go" data-v="catalog">Весь ассортимент ${I('a',16)}</a></div><div class="flex" style="margin-bottom:20px">${[['Все','Все продукты'],['Полутвёрдый','Полутвёрдые'],['Мягкий','Мягкие'],['Набор','Наборы']].filter(x=>x[0]=='Все'||TY.includes(x[0])).map(([t,n])=>`<button class="chip ${L==t?'on':''}" data-a="tab" data-v="${t}">${n}</button>`).join('')}</div><div class="grid g4">${a.map(card).join('')}</div><p style="font-size:12px;color:var(--m)"> </p></div></section>
+<section class="sec" id="opt" style="padding-top:0"><div class="w"><div class="ban"><div><div class="eb">Для большого стола и бизнеса</div><h2>Планируете закупку от 100 кг?</h2><p style="color:#dfe8da">Скидки за объём заказа: ${tt()}. Оптовым покупателям — цены −${CFG.wh}%: отметьте «оптовый покупатель» при регистрации, введите промокод или скачайте прайс-лист. Для заказов свыше 500 кг цена согласуется индивидуально.</p><div class="flex"><a class="btn w2" href="mailto:${CFG.email}">Свяжитесь с нами ${I('a',16)}</a><a class="btn w2" href="tel:${CFG.phone.replace(/[^\d+]/g,'')}">${CFG.phone}</a><button class="btn w2" data-a="dlp">Прайс-лист ${I('dl',16)}</button></div></div><div class="pic" style="background-image:url('images/banners/wholesale.jpg');background-size:cover;background-position:center;background-repeat:no-repeat"></div></div></div></section>
 <section class="sec" id="dlv" style="background:var(--p)"><div class="w" style="display:grid;grid-template-columns:1fr 1fr;gap:40px"><div><div class="eb">Получите заказ удобно</div><h2 style="margin:16px 0">Доставка, самовывоз или транспортная компания</h2><p style="color:var(--m)">Для заказов по Костроме предусмотрена доставка собственными силами. За пределами города можно выбрать самовывоз или отправку транспортной компанией.</p><p style="color:var(--m)"><b>Зона доставки курьером:</b> г. Кострома в границах города. Адрес проверяется при оформлении заказа, стоимость рассчитывается автоматически.</p></div><div class="info"><div class="box">${I('tr',24)}<b>Доставка по Костроме</b>Бесплатно от ${rub(CFG.free)}, меньше — ${rub(CFG.fee)}.</div><div class="box">${I('cl',24)}<b>Выберите период</b>11:00–13:00, 13:00–16:00 или 16:00–20:00.</div><div class="box">${I('st',24)}<b>Самовывоз</b>Бесплатно: ${CFG.addr}.</div><div class="box">${I('bx',24)}<b>За пределами города</b>Транспортной компанией по тарифу ТК.</div></div></div></section>
 <section class="sec"><div class="w" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center"><div class="map"><span>КАРТА ЗАГРУЖАЕТСЯ…</span><iframe title="Яндекс Карта: Костромской сыровар" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=40.926858%2C57.767961&z=15&pt=40.926858,57.767961,pm2gnm" allowfullscreen></iframe></div><div><div class="eb">Свои — рядом</div><h2 style="margin:14px 0">Костромской сыровар</h2><p style="color:var(--m)">Мы — сыроварня из Костромы. Эта витрина создана, чтобы знакомиться с ассортиментом и оформлять заказы без долгих звонков. Адрес: Костромская область, ${CFG.addr}.</p><div class="ck"><span class="ti">${I('ck',18)} Каталог с категориями и фильтрами</span><span class="ti">${I('ck',18)} Выбор веса от 200 г до 10 кг</span><span class="ti">${I('ck',18)} Условия получения заранее</span></div><br><div class="flex"><a class="btn" data-a="go" data-v="catalog">Выбрать продукты ${I('a',16)}</a><a class="btn o" href="https://yandex.ru/maps/?text=${encodeURIComponent(CFG.addr)}" target="_blank" rel="noopener">Построить маршрут</a></div></div></div></section>
-<section class="sec" id="faq" style="padding-top:0"><div class="w" style="display:grid;grid-template-columns:1fr 1.4fr;gap:40px"><div><div class="eb">Перед заказом</div><h2 style="margin-top:14px">Частые вопросы</h2></div><div><details open><summary>Какой минимальный вес сыра можно заказать?</summary><p>Минимальная порция — 200 г. Доступны фасовки 200 г, 500 г, 1 кг, 2 кг, 5 кг и 10 кг; чем больше вес, тем выгоднее цена за грамм.</p></details><details><summary>Когда доставка по Костроме бесплатна?</summary><p>При сумме заказа (с учётом скидок) от ${rub(CFG.free)}. Иначе доставка стоит ${rub(CFG.fee)}.</p></details><details><summary>Можно ли заказать за пределы Костромы?</summary><p>Да, отправляем транспортной компанией. Стоимость рассчитает менеджер.</p></details><details><summary>Есть ли скидки на крупные партии?</summary><p>Да: ${tt()}. Для оптовых покупателей цены ниже на ${CFG.wh}%.</p></details><details><summary>Нужно ли регистрироваться для оформления?</summary><p>Нет, заказ можно оформить как гость. Регистрация нужна для истории заказов, избранного и оптовых цен.</p></details><details><summary>Как я узнаю о статусе заказа?</summary><p>Уведомления о статусе («Принят», «Передан в доставку») придут на почту, если вы её укажете, а также видны в личном кабинете.</p></details></div></div></section>
+<section class="sec" id="faq" style="padding-top:0"><div class="w" style="display:grid;grid-template-columns:1fr 1.4fr;gap:40px"><div><div class="eb">Перед заказом</div><h2 style="margin-top:14px">Частые вопросы</h2></div><div><details open><summary>Какой минимальный вес сыра можно заказать?</summary><div class="faq-answer"><div><p>Минимальная порция — 200 г. Доступны фасовки 200 г, 500 г, 1 кг, 2 кг, 5 кг и 10 кг; чем больше вес, тем выгоднее цена за грамм.</p></div></div></details><details><summary>Когда доставка по Костроме бесплатна?</summary><div class="faq-answer"><div><p>При сумме заказа (с учётом скидок) от ${rub(CFG.free)}. Иначе доставка стоит ${rub(CFG.fee)}.</p></div></div></details><details><summary>Можно ли заказать за пределы Костромы?</summary><div class="faq-answer"><div><p>Да, отправляем транспортной компанией. Стоимость рассчитает менеджер.</p></div></div></details><details><summary>Есть ли скидки на крупные партии?</summary><div class="faq-answer"><div><p>Да: ${tt()}. Для оптовых покупателей цены ниже на ${CFG.wh}%.</p></div></div></details><details><summary>Нужно ли регистрироваться для оформления?</summary><div class="faq-answer"><div><p>Нет, заказ можно оформить как гость. Регистрация нужна для истории заказов, избранного и оптовых цен.</p></div></div></details><details><summary>Как я узнаю о статусе заказа?</summary><div class="faq-answer"><div><p>Уведомления о статусе («Принят», «Передан в доставку») придут на почту, если вы её укажете, а также видны в личном кабинете.</p></div></div></details></div></div></section>
 <div class="w" style="padding-bottom:80px"><div class="cta"><div><h2>Соберите заказ к своему столу</h2><p style="color:var(--m);margin:6px 0 0">Выберите продукты в каталоге и оформите заказ.</p></div><a class="btn" data-a="go" data-v="catalog">Выбрать продукты ${I('a',16)}</a></div></div>`}
 const chkb=(k,v)=>`<label><input type="checkbox" data-f="${k}" value="${v}" ${F[k].includes(v)?'checked':''}> ${v=='in'?'Только в наличии':v=='order'?'Под заказ':v}</label>`;
 function list(){const q=F.q.toLowerCase();let a=VP().filter(p=>(!q||p.name.toLowerCase().includes(q)||tl(p.type).toLowerCase().includes(q))&&(!F.n.length||F.n.includes(p.name))&&(!F.t.length||F.t.includes(p.type))&&(!F.s.length||F.s.includes(p.ok?'in':'order'))&&(!F.f||p.price>=+F.f)&&(!F.to||p.price<=+F.to));if(F.o=='asc')a.sort((x,y)=>x.price-y.price);if(F.o=='desc')a.sort((x,y)=>y.price-x.price);return a}
 const grid=()=>{const a=list();return a.length?a.slice(0,F.k).map(card).join('')+(a.length>F.k?`<div style="grid-column:1/-1;text-align:center"><button class="btn o" data-a="more">Показать ещё (${a.length-F.k})</button></div>`:''):'<p style="grid-column:1/-1;color:var(--m)">Ничего не найдено. Попробуйте сбросить фильтры.</p>'};
 const upd=()=>{$('#grid').innerHTML=grid();$('#cnt').textContent='Найдено позиций: '+list().length};
-const catalog=()=>`<div class="w pg">${ph('Сырная лавка','Каталог товаров','Выберите сорт, уточните вес и добавьте позиции в корзину')}<div class="cat"><aside class="box fl flt"><h4>Фильтры</h4><hr><h4>Сорт</h4><div class="sc">${VP().map(p=>chkb('n',p.name)).join('')}</div><hr><h4>Тип</h4>${TY.map(t=>chkb('t',t)).join('')}<hr><h4>Наличие</h4>${chkb('s','in')}${chkb('s','order')}<hr><h4>Цена, ₽ за 200 г</h4><div class="two"><input class="in" id="pf" placeholder="От" type="number" value="${F.f}"><input class="in" id="pt" placeholder="До" type="number" value="${F.to}"></div><button class="btn o f" style="margin-top:14px" data-a="reset">Сбросить фильтры</button></aside><div><div class="bar flt"><div class="sb">${I('s',20)}<input class="in" id="q" placeholder="Найти сыр по названию" value="${esc(F.q)}"></div><select class="in" id="so"><option value="pop">Сначала популярные</option><option value="asc" ${F.o=='asc'?'selected':''}>Сначала дешёвые</option><option value="desc" ${F.o=='desc'?'selected':''}>Сначала дорогие</option></select></div><div class="mini" id="cnt" style="margin:-4px 0 12px">Найдено позиций: ${list().length}</div><div class="grid" id="grid">${grid()}</div></div></div></div>`;
-function product(id){const p=PID(id);if(!p||(p.hid&&!S.adm))return notf();if(PWid!=id){PW=S.cart[id]||200;PWid=id}return `<div class="w pg"><div class="ph"><div><div class="eb">Каталог / ${tl(p.type)}</div><h1>${p.name}</h1></div><div class="flex">${S.adm?`<a class="btn s" data-a="go" data-v="admin-product-${id}">${I('ed',16)} Изменить</a>`:''}<a class="btn o s" data-a="go" data-v="catalog">Вернуться в каталог</a></div></div><div class="pd"><div class="pic" style="${pst(p)}"></div><div><span class="tag" style="position:static;display:inline-block;background:#fff">${p.ok?'В наличии':'Под заказ'}</span><h1 style="margin:14px 0">${p.name}</h1><p style="color:var(--m);font-size:17px">${p.desc} Подойдёт для сырной тарелки, бутербродов и горячих блюд.</p><p><span class="big" id="ppr">${rub(pr(p,PW))}</span> <small id="pwl">за ${wl(PW)}</small></p><p class="mini">Цена за выбранную фасовку${O()?' · оптовая цена':''}. ${WS.slice(0,4).map(g=>wl(g)+' — '+rub(pr(p,g))).join(' · ')}</p><b style="font-size:13px">Выберите вес</b><div class="flex" style="margin:14px 0"><div class="st"><button data-a="pm" data-v="-" aria-label="Меньше">${I('m',20)}</button><span id="pw">${wl(PW)}</span><button data-a="pm" data-v="+" aria-label="Больше">${I('p',20)}</button></div><button class="btn" data-a="addw" data-v="${id}">${S.cart[id]?'Обновить в корзине':'Добавить в корзину'} ${I('b',18)}</button><button class="rb ${isFav(id)?'on':''}" data-a="fav" data-v="${id}" aria-label="Избранное">${I('h',20)}</button></div><p class="ti mini">${I('tr',18)} Бесплатная доставка по Костроме при заказе от ${rub(CFG.free)}.</p><div class="kv"><span>Категория</span><b>${tl(p.type)}</b></div><div class="kv"><span>Фасовка</span><b>${WS.map(wl).join(', ')}</b></div><div class="kv"><span>Наличие</span><b>${p.ok?'В наличии':'Под заказ'}</b></div><div class="kv"><span>Производитель</span><b>Костромской сыровар</b></div></div></div></div>`}
+const catalog=()=>`<div class="w pg">${ph('Сырная лавка','Каталог товаров','Выберите сорт, уточните вес и добавьте позиции в корзину')}<div class="cat"><aside class="box fl flt"><button class="fl-toggle" type="button" data-a="filters">Фильтры</button><div class="flbody"><hr><h4>Сорт</h4><div class="sc">${VP().map(p=>chkb('n',p.name)).join('')}</div><hr><h4>Тип</h4>${TY.map(t=>chkb('t',t)).join('')}<hr><h4>Наличие</h4>${chkb('s','in')}${chkb('s','order')}<hr><h4>Цена, ₽ за 200 г</h4><div class="two"><input class="in" id="pf" placeholder="От" type="number" value="${F.f}"><input class="in" id="pt" placeholder="До" type="number" value="${F.to}"></div><button class="btn o f" style="margin-top:14px" data-a="reset">Сбросить фильтры</button></div></aside><div><div class="bar flt"><div class="sb">${I('s',20)}<input class="in" id="q" placeholder="Найти сыр по названию" value="${esc(F.q)}"></div><select class="in" id="so"><option value="pop">Сначала популярные</option><option value="asc" ${F.o=='asc'?'selected':''}>Сначала дешёвые</option><option value="desc" ${F.o=='desc'?'selected':''}>Сначала дорогие</option></select></div><div class="mini" id="cnt" style="margin:-4px 0 12px">Найдено позиций: ${list().length}</div><div class="grid" id="grid">${grid()}</div></div></div></div>`;
+function product(id){const p=PID(id);if(!p||(p.hid&&!S.adm))return notf();if(PWid!=id){PW=S.cart[id]||200;PWid=id}return `<div class="w pg"><div class="ph"><div><div class="eb">Каталог / ${tl(p.type)}</div><h1>${p.name}</h1></div><div class="flex">${S.adm?`<a class="btn s" data-a="go" data-v="admin-product-${id}">${I('ed',16)} Изменить</a>`:''}<a class="btn o s" data-a="go" data-v="catalog">Вернуться в каталог</a></div></div><div class="pd"><div class="pic" style="${pst(p)}"></div><div><span class="tag" style="position:static;display:inline-block;background:#fff">${p.ok?'В наличии':'Под заказ'}</span><h1 style="margin:14px 0">${p.name}</h1><p style="color:var(--m);font-size:17px">${p.desc} Подойдёт для сырной тарелки, бутербродов и горячих блюд.</p><p class="pd-price"><span class="big" id="ppr">${rub(pr(p,PW))}</span> <small id="pwl">за ${wl(PW)}</small></p><p class="mini">Цена за выбранную фасовку${O()?' · оптовая цена':''}. ${WS.slice(0,4).map(g=>wl(g)+' — '+rub(pr(p,g))).join(' · ')}</p><b style="font-size:13px">Выберите вес</b><div class="flex pd-weight-row" style="margin:14px 0"><div class="st"><button data-a="pm" data-v="-" aria-label="Меньше">${I('m',20)}</button><span id="pw">${wl(PW)}</span><button data-a="pm" data-v="+" aria-label="Больше">${I('p',20)}</button></div><button class="btn" data-a="addw" data-v="${id}">${S.cart[id]?'Обновить в корзине':'Добавить в корзину'} ${I('b',18)}</button><button class="rb ${isFav(id)?'on':''}" data-a="fav" data-v="${id}" aria-label="Избранное">${I('h',20)}</button></div><p class="ti mini">${I('tr',18)} Бесплатная доставка по Костроме при заказе от ${rub(CFG.free)}.</p><div class="kv"><span>Категория</span><b>${tl(p.type)}</b></div><div class="kv"><span>Фасовка</span><b>${WS.map(wl).join(', ')}</b></div><div class="kv"><span>Наличие</span><b>${p.ok?'В наличии':'Под заказ'}</b></div><div class="kv"><span>Производитель</span><b>Костромской сыровар</b></div></div></div></div>`}
 const notf=()=>`<div class="w pg">${ph('404','Страница не найдена','Такой страницы нет',`<a class="btn" data-a="go" data-v="home">На главную</a>`)}</div>`;
 function cart(){const it=Object.entries(S.cart);if(!it.length)return `<div class="w pg">${ph('Ваш выбор','Корзина','Пока здесь пусто','<a class="btn o s" data-a="go" data-v="catalog">Продолжить покупки</a>')}<div class="box tc"><div class="ok">${I('b',26)}</div><h2>Корзина пуста</h2><p style="color:var(--m)">Добавьте сыры из каталога, чтобы оформить заказ.</p><a class="btn" data-a="go" data-v="catalog">Перейти в каталог ${I('a',16)}</a></div></div>`;
 return `<div class="w pg">${ph('Ваш выбор','Корзина','Проверьте товары и количество перед оформлением','<a class="btn o s" data-a="go" data-v="catalog">Продолжить покупки</a>')}<div class="sum"><div class="box">${it.map(([id,g])=>{const p=PID(id);return `<div class="ci"><div class="pic" style="${pst(p)}"></div><div class="mid"><h3>${p.name}</h3><small style="font-weight:700;color:var(--m)">${pr(p,200)} ₽ за 200 г${p.ok?'':' · под заказ'}</small><div class="flex" style="margin-top:8px"><button class="rb ${isFav(+id)?'on':''}" data-a="fav" data-v="${id}" aria-label="Избранное">${I('h',20)}</button><button class="rb" data-a="del" data-v="${id}" aria-label="Удалить">${I('t',20)}</button></div></div><div><div class="pp">${rub(pr(p,g))}</div>${step(id)}</div></div>`}).join('')}</div>${summ('Перейти к оформлению','go','checkout',0)}</div></div>`}
@@ -126,13 +352,21 @@ function order(id){const o=S.orders.find(x=>x.id==id);if(!o)return notf();if(!S.
 const favs=()=>acc('favs',`<h3 style="font:700 18px Manrope;color:#22251f;margin-bottom:16px;font-variation-settings:normal">Избранное</h3>${S.fav.length?`<div class="grid">${S.fav.map(id=>card(PID(id))).join('')}</div>`:'<p style="color:var(--m)">Здесь появятся товары, отмеченные сердечком.</p>'}`);
 const legal=(t,s)=>`<div class="w pg">${ph('Документы',t,'Шаблон для учебного проекта: перед запуском заменяется текстом заказчика')}<div class="box" style="max-width:820px;font-size:14px;line-height:1.7">${s.map(x=>`<h3 style="font:700 16px Manrope;color:#22251f;margin:18px 0 6px;font-variation-settings:normal">${x[0]}</h3><p style="margin:0;color:var(--m)">${x[1]}</p>`).join('')}</div></div>`;
 const privacy=()=>legal('Политика конфиденциальности',[['1. Какие данные мы собираем','ФИО, телефон, адрес доставки и электронная почта, которые вы указываете при оформлении заказа или регистрации.'],['2. Зачем нужны данные','Для обработки заказа, связи с вами, доставки и уведомлений о статусе заказа.'],['3. Хранение и защита','Данные используются только для выполнения заказа и не передаются третьим лицам, кроме службы доставки.'],['4. Ваши права','Вы можете запросить изменение или удаление своих данных, написав на электронную почту сыроварни.'],['5. Реквизиты оператора','Наименование, ИНН, ОГРН и контакты добавляются заказчиком перед запуском.']]);
-const offer=()=>legal('Условия заказа и публичная оферта',[['1. Предмет оферты','Сыроварня «Костромской сыровар» продаёт продукцию через интернет-витрину по ценам, указанным на сайте.'],['2. Оформление заказа','Заказ оформляется как гость или авторизованный покупатель. После оформления представитель связывается с покупателем для подтверждения.'],['3. Цены и скидки',`Цена зависит от выбранной фасовки. Действуют скидки за объём заказа (${tt()}), промокоды и оптовые цены (−${CFG.wh}%) для оптовых покупателей.`],['4. Доставка',`По Костроме доставка собственными силами: бесплатно от ${rub(CFG.free)}, иначе ${rub(CFG.fee)}. Также доступны самовывоз и отправка транспортной компанией по тарифу ТК.`],['5. Оплата','Способы оплаты: СБП, T-Pay, банковская карта. В демо-версии оплата не списывает средства.'],['6. Возврат','Условия возврата продукции надлежащего и ненадлежащего качества определяются законодательством РФ и согласовываются с заказчиком.']]);
+const offer=()=>legal('Условия заказа и публичная оферта',[['1. Предмет оферты','Сыроварня «Костромской сыровар» продаёт продукцию через интернет-витрину по ценам, указанным на сайте.'],['2. Оформление заказа','Заказ оформляется как гость или авторизованный покупатель. После оформления представитель связывается с покупателем для подтверждения.'],['3. Цены и скидки',`Цена зависит от выбранной фасовки. Действуют скидки за объём заказа (${tt()}), промокоды и оптовые цены (−${CFG.wh}%) для оптовых покупателей.`],['4. Доставка',`По Костроме доставка собственными силами: бесплатно от ${rub(CFG.free)}, иначе ${rub(CFG.fee)}. Также доступны самовывоз и отправка транспортной компанией по тарифу ТК.`],['5. Оплата','Способы оплаты: СБП, T-Pay, банковская карта.'],['6. Возврат','Условия возврата продукции надлежащего и ненадлежащего качества определяются законодательством РФ и согласовываются с заказчиком.']]);
+const CAT_SCROLL_KEY='kostromskoy.catalog.scrollY';
+function saveCatalogScroll(){if(R()==='catalog'){try{sessionStorage.setItem(CAT_SCROLL_KEY,String(window.scrollY))}catch(e){}}}
+function restoreCatalogScroll(){let y=0;try{y=Number(sessionStorage.getItem(CAT_SCROLL_KEY)||0)}catch(e){}requestAnimationFrame(()=>requestAnimationFrame(()=>{window.scrollTo({top:y,behavior:'auto'});syncTop()}))}
+function syncTop(){const b=document.getElementById('toTop');if(b)b.classList.toggle('show',window.scrollY>420)}
+function centerSection(id){const x=document.getElementById(id);if(!x)return;const r=x.getBoundingClientRect();const target=window.scrollY+r.top+r.height/2-window.innerHeight/2;window.scrollTo({top:Math.max(0,target),behavior:'smooth'})}
+function setActiveSection(id){document.querySelectorAll('[data-section]').forEach(a=>a.classList.toggle('on',a.dataset.section===id));}
+function updateActiveSection(){if(R()!=='home')return;const ids=['opt','dlv','faq'];let active='';for(const id of ids){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=150)active=id;}setActiveSection(active);}
+
 function render(){const r=R(),i=r.indexOf('-'),k=i<0?r:r.slice(0,i),v=i<0?'':r.slice(i+1),y=scrollY;let m;clean();
 try{m=k=='home'?home():k=='catalog'?catalog():k=='product'?product(v):k=='cart'?cart():k=='checkout'?checkout():k=='success'?success():k=='login'?auth(0):k=='register'?auth(1):k=='profile'?profile():k=='orders'?orders():k=='order'?order(v):k=='favs'?favs():k=='privacy'?privacy():k=='offer'?offer():k=='admin'?admin(v):notf()}catch(e){console.error(e);m=notf()}
-$('#app').innerHTML=head(k)+'<main>'+m+'</main>'+foot();scrollTo(0,y);document.title=(k=='product'&&PID(v)?PID(v).name+' — ':'')+'Костромской сыровар'}
+$('#app').innerHTML=head(k)+'<main>'+m+'</main>'+foot();window.scrollTo({top:y,behavior:'auto'});syncTop();updateActiveSection();document.title=(k=='product'&&PID(v)?PID(v).name+' — ':'')+'Костромской сыровар'}
 const mask=e=>{let d=e.value.replace(/\D/g,'');if(d[0]=='8'||d[0]=='7')d=d.slice(1);d=d.slice(0,10);let s='+7';if(d.length)s+=' ('+d.slice(0,3);if(d.length>=3)s+=')';if(d.length>3)s+=' '+d.slice(3,6);if(d.length>6)s+='-'+d.slice(6,8);if(d.length>8)s+='-'+d.slice(8,10);e.value=s};
 const val=id=>($('#'+id)||{}).value||'',ph10=s=>s.replace(/\D/g,'').length==11,mail=s=>/^\S+@\S+\.\S+$/.test(s);
-function bad(er){if(!Object.keys(er).length)return 0;CK.e=er;render();const x=document.querySelector('.bad,.err');x&&x.scrollIntoView({block:'center',behavior:'smooth'});return 1}
+function bad(er){if(!Object.keys(er).length)return 0;CK.e=er;render();const x=document.querySelector('.bad,.err');x&&x.scrollIntoView({block:'center',behavior:'auto'});return 1}
 function notify(o){/* Здесь подключается отправка заказа курьеру/менеджеру: Telegram-бот, email или CRM */console.info('[notify] новый заказ',o.id,o.tot)}
 function dlPrice(){const r=['Название;Тип;Цена за 200 г, ₽ (розница);Цена за 200 г, ₽ (опт −15%);Цена за 1 кг, ₽ (розница);Наличие',...VP().map(p=>[p.name,tl(p.type),pr(p,200,false),pr(p,200,true),pr(p,1000,false),p.ok?'в наличии':'под заказ'].join(';'))].join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+r],{type:'text/csv;charset=utf-8'}));a.download='price-kostromskoy-syrovar.csv';a.click();toast('Прайс-лист скачан')}
 /* ===== АДМИНКА ===== */
@@ -145,7 +379,7 @@ const AH=t=>`<h3 style="font:700 18px Manrope;color:#22251f;font-variation-setti
 const sw=(a,id,on)=>`<button class="sw ${on?'on':''}" data-a="${a}" data-v="${id}" aria-label="Переключить"><i></i></button>`;
 const adelBtn=(ty,id)=>{const k=ty+':'+id;return ADEL==k?`<button class="btn s dng" data-a="a_del" data-v="${esc(k)}">Точно удалить?</button>`:`<button class="rb" data-a="a_del" data-v="${esc(k)}" aria-label="Удалить">${I('t',18)}</button>`};
 function admin(v){if(!S.adm)return alogin();const s=v.split('-')[0],id=+v.slice(v.indexOf('-')+1);return s==''?ash('',adash()):s=='products'?ash('products',aprods()):s=='product'?ash('products',aform(id)):s=='new'?ash('products',aform(0)):s=='types'?ash('types',atypes()):s=='orders'?ash('orders',aorders()):s=='promos'?ash('promos',apromos()):s=='clients'?ash('clients',aclients()):s=='config'?ash('config',aconfig()):s=='data'?ash('data',adata()):ash('',adash())}
-const alogin=()=>`<div class="w pg"><div class="box" style="max-width:420px;margin:0 auto;padding:30px"><div class="eb" style="color:var(--m)">Администратор</div><h2 style="margin:26px 0 6px">Вход в админку</h2><p class="mini" style="margin:0 0 6px">Демо-доступ: логин <b>admin</b>, пароль <b>kostroma2026</b> (пароль меняется в разделе «Настройки»).</p>${fld('al','Логин','admin')}${fld('aw','Пароль','Пароль','','password')}<button class="btn f" style="margin-top:20px" data-a="a_login">Войти</button></div></div>`;
+const alogin=()=>`<div class="w pg"><div class="box" style="max-width:420px;margin:0 auto;padding:30px"><div class="eb" style="color:var(--m)">Администратор</div><h2 style="margin:26px 0 6px">Вход в админку</h2><p class="mini" style="margin:0 0 6px">Логин <b>admin</b>, пароль <b>kostroma2026</b>.</p>${fld('al','Логин','admin')}${fld('aw','Пароль','Пароль','','password')}<button class="btn f" style="margin-top:20px" data-a="a_login">Войти</button></div></div>`;
 function adash(){const ok=S.orders.filter(o=>!['Отменён','Ошибка оформления'].includes(o.st)),act=S.orders.filter(o=>ACT.includes(o.st)),rev=ok.reduce((s,o)=>s+otot(o),0),days=[...Array(7)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-6+i);const e=+d+864e5;return{l:d.toLocaleDateString('ru-RU',{weekday:'short'}),s:ok.filter(o=>o.ts>=+d&&o.ts<e).reduce((s,o)=>s+otot(o),0)}}),mx=Math.max(1,...days.map(d=>d.s)),top={};
 ok.forEach(o=>o.items.forEach(it=>{const n=nm(it);top[n]=(top[n]||0)+it[1]}));const tp=Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,5),kp=(l,v)=>`<div class="kpi"><small>${l}</small><b>${v}</b></div>`;
 return `${AH('Обзор')}<div class="kpis">${kp('Заказов всего',S.orders.length)}${kp('Активные заказы',act.length)}${kp('Выручка',rub(rev))}${kp('Средний чек',rub(ok.length?rev/ok.length:0))}</div><div class="kpis">${kp('Товаров',PR.length)}${kp('В наличии',PR.filter(p=>p.ok&&!p.hid).length)}${kp('Под заказ',PR.filter(p=>!p.ok).length)}${kp('Скрыто',PR.filter(p=>p.hid).length)}</div>
@@ -198,15 +432,16 @@ else if(d.os){const o=S.orders.find(q=>q.id==d.os);o.st=t.value;save();toast('З
 else if(d.te!==undefined){const i=+d.te,old=TY[i],nw=t.value.trim();if(!nw||TY.some((x,j)=>j!=i&&x.toLowerCase()==nw.toLowerCase())){toast('Название пустое или уже есть');t.value=old;return}TY[i]=nw;PR.forEach(p=>{if(p.type==old)p.type=nw});if(TL[old]&&!TL[nw])TL[nw]=TL[old];persist();toast('Категория переименована')}
 else if(t.id=='af'&&t.files[0]){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);D.aimg=c.toDataURL('image/jpeg',.82);const pv=$('.th2');pv&&pv.style.setProperty('--im',"url('"+D.aimg+"')");toast('Фото загружено: нажмите «Сохранить»')};im.src=r.result};r.readAsDataURL(t.files[0])}
 else if(t.id=='aimp'&&t.files[0]){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.prods))throw 0;applyCat(j);persist();toast('Каталог загружен: '+PR.length+' товаров');render()}catch(x){toast('Не удалось прочитать файл')}};r.readAsText(t.files[0])}});
+window.addEventListener('scroll',updateActiveSection,{passive:true});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.tagName=='INPUT'&&e.target.type!='checkbox'&&e.target.type!='file'){const b=document.querySelector('main .btn.f[data-a="log"],main .btn.f[data-a="reg"],main .btn.f[data-a="a_login"]');b&&b.click()}});
 if(!S.cat)fetch('catalog.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.prods)){applyCat(j);render()}}).catch(()=>{});
 const nxt=(g,d)=>{const i=WS.indexOf(g);return WS[Math.max(0,Math.min(WS.length-1,(i<0?0:i)+d))]};
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,v=t.dataset.v,id=+v;e.preventDefault();if(a.startsWith('a_')){admClick(a.slice(2),v,t);return}
-if(a=='go'){if(v=='checkout')goal('begin_checkout');go(v);scrollTo(0,0)}else if(a=='sc'){if(R()!='home'){location.hash='home';render()}setTimeout(()=>{const x=document.getElementById(v);x&&x.scrollIntoView()},50)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,v=t.dataset.v,id=+v;e.preventDefault();if(a=='menu'){const n=document.getElementById('mobileNav'),b=t;if(n){n.classList.toggle('open');b.setAttribute('aria-expanded',n.classList.contains('open')?'true':'false');b.setAttribute('aria-label',n.classList.contains('open')?'Закрыть меню':'Открыть меню')}return}else if(a=='filters'){const f=t.closest('.fl');if(f)f.classList.toggle('open');return}else if(a=='top'){window.scrollTo({top:0,behavior:'smooth'});return}if(a.startsWith('a_')){admClick(a.slice(2),v,t);return}
+if(a=='go'){if(R()=='catalog'&&v!='catalog')saveCatalogScroll();if(v=='checkout')goal('begin_checkout');go(v);if(v!='catalog')scrollTo(0,0);else restoreCatalogScroll();const mn=document.getElementById('mobileNav');if(mn)mn.classList.remove('open')}else if(a=='sc'){setActiveSection(v);const jump=()=>setTimeout(()=>centerSection(v),80);if(R()!='home'){if(R()=='catalog')saveCatalogScroll();location.hash='home';render();jump()}else jump();const mn=document.getElementById('mobileNav');if(mn)mn.classList.remove('open')}
 else if(a=='tab'){L=v;render()}else if(a=='add'){S.cart[id]=200;goal('add_to_cart');toast('Добавлено в корзину');save();render()}
 else if(a=='inc'){S.cart[id]=nxt(S.cart[id],1);save();render()}else if(a=='dec'){const i=WS.indexOf(S.cart[id]);if(i<=0)delete S.cart[id];else S.cart[id]=WS[i-1];save();render()}else if(a=='del'){delete S.cart[id];save();render()}
 else if(a=='pm'){PW=nxt(PW,v=='+'?1:-1);const p=PID(+R().split('-')[1]);$('#pw').textContent=wl(PW);$('#ppr').textContent=rub(pr(p,PW));$('#pwl').textContent='за '+wl(PW)}else if(a=='addw'){S.cart[id]=PW;goal('add_to_cart');save();toast('Корзина обновлена');render()}
-else if(a=='fav'){S.fav=isFav(id)?S.fav.filter(x=>x!=id):[...S.fav,id];save();toast(isFav(id)?'Добавлено в избранное':'Удалено из избранного');render()}
+else if(a=='fav'){const removing=isFav(id);if(removing){t.classList.add('heart-remove');t.disabled=true;setTimeout(()=>{S.fav=S.fav.filter(x=>x!=id);save();toast('Удалено из избранного');render()},200)}else{S.fav=[...S.fav,id];save();toast('Добавлено в избранное');render();requestAnimationFrame(()=>{document.querySelectorAll('.hb[data-a="fav"][data-v="'+id+'"],.rb[data-a="fav"][data-v="'+id+'"]').forEach(h=>{h.classList.remove('heart-pop');void h.offsetWidth;h.classList.add('heart-pop')})})}}
 else if(a=='reset'){F={q:'',n:[],t:[],s:[],f:'',to:'',o:'pop',k:12};render()}else if(a=='more'){F.k+=12;upd()}
 else if(a=='m'){CK.m=v;render()}else if(a=='p'){CK.p=v;delete CK.e.p;render()}else if(a=='per'){CK.t=v;render()}
 else if(a=='promo'){const c=val('pc').trim().toUpperCase();if(!c){bad({pc:'Введите промокод'});return}if(!PM()[c]){bad({pc:'Такого промокода нет'});return}S.promo=c;D.pc='';save();toast('Промокод применён: −'+PM()[c]+'%');render()}
@@ -221,6 +456,7 @@ else if(a=='reg'){const n=val('rn').trim(),p=val('rp'),em=val('re').trim(),w=val
 else if(a=='log'){const p=val('rp'),w=val('rw'),er={};if(!ph10(p))er.rp='Введите телефон полностью';if(!w)er.rw='Введите пароль';if(bad(er))return;const u=S.users.find(x=>x.phone==p&&x.pass==w);if(!u){bad({rw:'Неверный телефон или пароль'});return}S.user=u;D={};save();toast('Вы вошли');go('profile')}
 else if(a=='out'){S.user=null;save();toast('Вы вышли');go('home')}
 else if(a=='saveP'){const u=S.user,n={name:val('pn'),phone:val('pp'),email:val('pe'),addr:val('pa'),opt:$('#pw').checked},o=val('po'),w=val('p1'),w2=val('p2'),er={};if(n.email&&!mail(n.email))er.pe='Введите корректную почту';if(w){if(o!=u.pass)er.po='Неверный старый пароль';if(w.length<8)er.p1='Не менее 8 символов';if(w!=w2)er.p2='Пароли не совпадают'}if(bad(er))return;Object.assign(u,n);if(w)u.pass=w;S.users=S.users.map(x=>x.phone==u.phone||x===u?u:x);D={};save();toast('Изменения сохранены');render()}});
+addEventListener('scroll',()=>{if(R()=='catalog')saveCatalogScroll();syncTop()},{passive:true});addEventListener('resize',syncTop);
 document.addEventListener('input',e=>{const t=e.target;if(t.id=='aiu'){delete D.aimg;const pv=$('.th2');pv&&pv.style.setProperty('--im',"url('"+t.value.replace(/'/g,'%27')+"')")}if(['cp','rp','pp'].includes(t.id)){mask(t)}if(t.id){D[t.id]=t.type=='checkbox'?t.checked:t.value;if(CK.e[t.id]){delete CK.e[t.id];t.classList.remove('bad');const l=t.closest('label'),n=l?l.nextElementSibling:t.nextElementSibling;if(n&&n.classList.contains('err'))n.remove()}}if(t.closest('.flt')){F.q=$('#q').value;F.f=$('#pf').value;F.to=$('#pt').value;F.o=$('#so').value;F.k=12;for(const k of['n','t','s'])F[k]=[...document.querySelectorAll(`[data-f=${k}]:checked`)].map(x=>x.value);upd()}if(t.closest('.aflt')){AF={q:$('#aq').value,t:$('#at2').value,s:$('#as2').value};$('#atb').innerHTML=atb()}});
-let prevR=R();addEventListener('hashchange',()=>{const A=/^(login|register)$/;if(!(A.test(prevR)&&A.test(R())))D={};prevR=R();CK.e={};ADEL=null;PW=200;PWid=null;render();scrollTo(0,0)});render();
+let prevR=R();addEventListener('hashchange',()=>{const nextR=R(),A=/^(login|register)$/;if(prevR=='catalog'&&nextR!='catalog')saveCatalogScroll();if(!(A.test(prevR)&&A.test(nextR)))D={};prevR=nextR;CK.e={};ADEL=null;PW=200;PWid=null;render();if(nextR=='catalog')restoreCatalogScroll();else scrollTo(0,0)});render();if(R()=='catalog')restoreCatalogScroll();
 </script></body></html>
